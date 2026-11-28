@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cafetería El Viejón</title>
+<style>
+body{font-family:Georgia,serif;background:#fbf3e7;color:#422b1c;margin:0}
+header{background:#603b25;color:white;text-align:center;padding:20px}
+nav a{color:#f5d6a5;margin:10px;text-decoration:none}
+main{max-width:900px;margin:auto;padding:15px}
+section{background:white;padding:18px;margin:15px 0;border-radius:10px}
+h2,h3{color:#70472d}
+article{background:#f8eddf;padding:12px;margin:10px 0;border-radius:8px}
+.precio{color:#a0522d;font-weight:bold}
+button{background:#70472d;color:white;padding:9px;border:0;border-radius:5px;cursor:pointer;margin:4px}
+button:hover{background:#a0522d}
+input,textarea,select{padding:9px;margin:7px 0;max-width:100%;box-sizing:border-box}
+input,textarea{width:90%}
+footer{background:#422b1c;color:white;text-align:center;padding:15px}
+footer a{color:#f5d6a5}
+body.oscuro{background:#241b16;color:white}
+body.oscuro section{background:#453329}
+body.oscuro article{background:#604635}
+body.oscuro h2,body.oscuro h3{color:#f5d6a5}
+@media(max-width:600px){nav a{display:inline-block;margin:5px}main{padding:8px}}
+</style>
+</head>
+<body>
+<header>
+<h1>☕ Cafetería El Viejón</h1>
+<p><em>Un buen café y una buena plática.</em></p>
+<nav>
+<a href="#inicio">Inicio</a>
+<a href="#menu">Menú</a>
+<a href="#carrito">Carrito</a>
+<a href="#contacto">Contacto</a>
+</nav>
+<button onclick="modo()">🌙 Modo nocturno</button>
+</header>
+<main>
+<section id="inicio">
+<h2>Bienvenido a El Viejón</h2>
+<p>En nuestra cafetería encontrarás un ambiente cómodo y familiar, ideal para disfrutar un buen café, convivir con amigos o relajarte.</p>
+<p><strong>¡Nuestro sabor hace la diferencia!</strong></p>
+<p>Visitas a nuestra página: <span id="visitas">0</span></p>
+</section>
+<section id="menu">
+<h2>Nuestro menú</h2>
+<input type="text" id="buscador" placeholder="Buscar producto..." onkeyup="filtrar()">
+<select id="categoria" onchange="filtrar()">
+<option value="todos">Todas las categorías</option>
+<option value="cafe">Cafés</option>
+<option value="bebida">Bebidas</option>
+<option value="postre">Postres</option>
+</select>
+<div id="productos">
+<article data-categoria="cafe"><h3>☕ Café americano</h3><p>Café tradicional de sabor intenso.</p><p class="precio">$35 MXN</p><button onclick="agregar('Café americano',35)">Agregar</button></article>
+<article data-categoria="cafe"><h3>🥛 Capuchino</h3><p>Café espresso con leche espumosa.</p><p class="precio">$50 MXN</p><button onclick="agregar('Capuchino',50)">Agregar</button></article>
+<article data-categoria="cafe"><h3>🍫 Café mocha</h3><p>Deliciosa combinación de café y chocolate.</p><p class="precio">$55 MXN</p><button onclick="agregar('Café mocha',55)">Agregar</button></article>
+<article data-categoria="bebida"><h3>🧋 Frappé</h3><p>Bebida fría y cremosa de café.</p><p class="precio">$60 MXN</p><button onclick="agregar('Frappé',60)">Agregar</button></article>
+<article data-categoria="bebida"><h3>🍵 Chocolate caliente</h3><p>Chocolate preparado con leche.</p><p class="precio">$40 MXN</p><button onclick="agregar('Chocolate caliente',40)">Agregar</button></article>
+<article data-categoria="postre"><h3>🍰 Pastel de chocolate</h3><p>Rebanada de pastel suave y delicioso.</p><p class="precio">$45 MXN</p><button onclick="agregar('Pastel de chocolate',45)">Agregar</button></article>
+<article data-categoria="postre"><h3>🍪 Galletas</h3><p>Galletas caseras recién horneadas.</p><p class="precio">$20 MXN</p><button onclick="agregar('Galletas',20)">Agregar</button></article>
+</div>
+</section>
+<section id="carrito">
+<h2>🛒 Tu carrito</h2>
+<ul id="lista"></ul>
+<p><strong>Total: $<span id="total">0</span> MXN</strong></p>
+<button onclick="vaciar()">Vaciar carrito</button>
+</section>
+<section id="contacto">
+<h2>Contáctanos</h2>
+<p>¿Tienes alguna duda o sugerencia? Escríbenos.</p>
+<form onsubmit="enviar(event)">
+<label>Nombre:</label><br>
+<input type="text" required placeholder="Tu nombre"><br>
+<label>Correo electrónico:</label><br>
+<input type="email" required placeholder="tucorreo@ejemplo.com"><br>
+<label>Mensaje:</label><br>
+<textarea required placeholder="Escribe tu mensaje"></textarea><br>
+<button type="submit">Enviar mensaje</button>
+</form>
+</section>
+</main>
+<footer>
+<p>Síguenos en nuestras redes sociales</p>
+<a href="#">Instagram</a> | <a href="#">Facebook</a> | <a href="#">TikTok</a>
+<p>© 2026 Cafetería El Viejón. Todos los derechos reservados.</p>
+</footer>
+<script>
+var carrito=[];
+function agregar(nombre,precio){carrito.push({nombre:nombre,precio:precio});mostrar();alert("Producto agregado al carrito");}
+function mostrar(){var lista=document.getElementById("lista"),total=0;lista.innerHTML="";for(var i=0;i<carrito.length;i++){lista.innerHTML+="<li>"+carrito[i].nombre+" - $"+carrito[i].precio+" MXN</li>";total+=carrito[i].precio;}document.getElementById("total").textContent=total;if(carrito.length==0)lista.innerHTML="<li>Tu carrito está vacío.</li>";}
+function vaciar(){carrito=[];mostrar();}
+function filtrar(){var texto=document.getElementById("buscador").value.toLowerCase(),cat=document.getElementById("categoria").value,productos=document.getElementById("productos").children;for(var i=0;i<productos.length;i++){var coincide=productos[i].textContent.toLowerCase().includes(texto),categoria=cat=="todos"||productos[i].dataset.categoria==cat;productos[i].hidden=!(coincide&&categoria);}}
+function modo(){document.body.classList.toggle("oscuro");}
+function enviar(event){event.preventDefault();alert("¡Gracias por contactarnos!");event.target.reset();}
+var visitas=Number(localStorage.getItem("visitas")||0)+1;localStorage.setItem("visitas",visitas);document.getElementById("visitas").textContent=visitas;
+mostrar();
+</script>
+</body>
+</html>
